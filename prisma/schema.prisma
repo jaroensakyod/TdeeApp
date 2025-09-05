@@ -1,0 +1,149 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for authentication and profile
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  password     String
+  email        String?  @unique
+  
+  // Profile information
+  gender       String?  // "male" or "female"
+  age          Int?
+  weight       Float?   // in kg
+  height       Float?   // in cm
+  activityLevel String? // "sedentary", "lightly_active", "moderately_active", "very_active", "extremely_active"
+  goal         String?  // "weight_loss", "muscle_gain", "weight_gain", "maintenance"
+  
+  // Calculated values
+  bmr          Float?   // Basal Metabolic Rate
+  tdee         Float?   // Total Daily Energy Expenditure
+  targetCalories Float? // Daily calorie target based on goal
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  foodLogs     FoodLog[]
+  exerciseLogs ExerciseLog[]
+  dailyLogs    DailyLog[]
+}
+
+// Thai food database
+model Food {
+  id           Int      @id @default(autoincrement())
+  name         String   @unique
+  nameEn       String?  // English name
+  imageUrl     String?
+  servingUnit  String   // "จาน", "ชาม", "ลูก", "แก้ว", "กรัม"
+  servingSize  Float    // amount per serving
+  calories     Int      // per serving
+  carbs        Float    // grams per serving
+  protein      Float    // grams per serving
+  fat          Float    // grams per serving
+  fiber        Float?   // grams per serving
+  sugar        Float?   // grams per serving
+  sodium       Float?   // mg per serving
+  category     String   // "อาหารจานหลัก", "ของหวาน", "เครื่องดื่ม", "ผลไม้", "ขนม"
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  logs         FoodLog[]
+}
+
+// Exercise database with METs values
+model Exercise {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  nameEn    String?  // English name
+  metsValue Float    // Metabolic Equivalent
+  category  String   // "Cardio", "Strength Training", "Sports", "Daily Activities"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  logs      ExerciseLog[]
+}
+
+// Food logging entries
+model FoodLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  foodId    Int
+  servings  Float    // number of servings consumed
+  calories  Int      // calculated calories for this entry
+  carbs     Float    // calculated carbs for this entry
+  protein   Float    // calculated protein for this entry
+  fat       Float    // calculated fat for this entry
+  logDate   DateTime // date when food was consumed
+  mealType  String?  // "breakfast", "lunch", "dinner", "snack"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food      Food     @relation(fields: [foodId], references: [id])
+  
+  @@index([userId, logDate])
+}
+
+// Exercise logging entries
+model ExerciseLog {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  exerciseId  Int
+  duration    Int      // minutes
+  calories    Int      // calculated calories burned
+  logDate     DateTime // date when exercise was performed
+  notes       String?  // optional notes
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise    Exercise @relation(fields: [exerciseId], references: [id])
+  
+  @@index([userId, logDate])
+}
+
+// Daily summary logs
+model DailyLog {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  logDate         DateTime @unique
+  
+  // Daily totals
+  totalCalories   Int      @default(0)
+  totalCarbs      Float    @default(0)
+  totalProtein    Float    @default(0)
+  totalFat        Float    @default(0)
+  caloriesBurned  Int      @default(0)
+  netCalories     Int      @default(0) // totalCalories - caloriesBurned
+  
+  // Goal tracking
+  targetCalories  Int?
+  calorieBalance  Int?     // netCalories - targetCalories
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, logDate])
+}
