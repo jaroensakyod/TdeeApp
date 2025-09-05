@@ -37,6 +37,10 @@ model User {
   foodLogs     FoodLog[]
   exerciseLogs ExerciseLog[]
   dailyLogs    DailyLog[]
+  foodFavorites FoodFavorite[]
+  weightLogs   WeightLog[]
+  bodyMeasurements BodyMeasurement[]
+  progressGoals ProgressGoal[]
 }
 
 // Thai food database
@@ -56,11 +60,23 @@ model Food {
   sodium       Float?   // mg per serving
   category     String   // "อาหารจานหลัก", "ของหวาน", "เครื่องดื่ม", "ผลไม้", "ขนม"
   
+  // Enhanced Phase 2 fields
+  barcode      String?  // Barcode for scanning
+  brand        String?  // Brand name
+  description  String?  // Detailed description
+  ingredients  String?  // List of ingredients
+  allergens    String?  // Common allergens
+  isCustom     Boolean  @default(false) // User-created custom food
+  isVerified   Boolean  @default(true)  // Verified by admin
+  popularity   Int      @default(0)     // Usage count for ranking
+  tags         String?  // Searchable tags (comma-separated)
+  
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   
   // Relations
   logs         FoodLog[]
+  favorites    FoodFavorite[]
 }
 
 // Exercise database with METs values
@@ -99,6 +115,22 @@ model FoodLog {
   food      Food     @relation(fields: [foodId], references: [id])
   
   @@index([userId, logDate])
+}
+
+// Food favorites for users
+model FoodFavorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  foodId    Int
+  
+  createdAt DateTime @default(now())
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food      Food     @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, foodId])
+  @@index([userId])
 }
 
 // Exercise logging entries
@@ -146,4 +178,72 @@ model DailyLog {
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
   @@index([userId, logDate])
+}
+
+// Weight tracking logs
+model WeightLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  weight    Float    // in kg
+  logDate   DateTime // date when weight was recorded
+  notes     String?  // optional notes
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, logDate])
+}
+
+// Body measurements tracking
+model BodyMeasurement {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  logDate      DateTime // date when measurements were taken
+  
+  // Body measurements (all in cm)
+  chest        Float?
+  waist        Float?
+  hips         Float?
+  thigh        Float?
+  arm          Float?
+  neck         Float?
+  bodyFat      Float?   // body fat percentage
+  muscleMass   Float?   // muscle mass in kg
+  
+  notes        String?  // optional notes
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, logDate])
+}
+
+// Progress goals and milestones
+model ProgressGoal {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  goalType     String   // "weight_loss", "weight_gain", "muscle_gain", "body_fat_reduction", "measurement"
+  targetValue  Float    // target value (weight in kg, measurement in cm, etc.)
+  currentValue Float?   // current progress value
+  unit         String   // "kg", "cm", "%", etc.
+  targetDate   DateTime? // target completion date
+  isActive     Boolean  @default(true)
+  isCompleted  Boolean  @default(false)
+  
+  title        String   // goal title
+  description  String?  // detailed description
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, isActive])
 }

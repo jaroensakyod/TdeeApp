@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { Database } from 'lucide-react';
 
 interface DailyLog {
   date: string;
@@ -90,28 +91,36 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-base-100">
       {/* Header */}
-      <div className="navbar bg-primary text-primary-content">
+      <header className="navbar bg-primary text-primary-content" role="banner">
         <div className="flex-1">
           <h1 className="text-xl font-bold">HealthYou Dashboard</h1>
         </div>
-        <div className="flex-none">
+        <nav className="flex-none" role="navigation" aria-label="หลัก">
           <div className="dropdown dropdown-end">
-            <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
-              <div className="w-10 rounded-full bg-primary-content text-primary flex items-center justify-center">
-                <span className="text-sm font-bold">U</span>
-              </div>
+              <button 
+                tabIndex={0} 
+                className="btn btn-ghost btn-circle avatar" 
+                aria-label="เมนูผู้ใช้"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <div className="w-10 rounded-full bg-primary-content text-primary flex items-center justify-center">
+                  <span className="text-sm font-bold">U</span>
+                </div>
+              </button>
+              <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-base-content" role="menu">
+                <li role="none"><a href="/profile" role="menuitem">โปรไฟล์</a></li>
+                <li role="none"><a href="/progress" role="menuitem">ติดตามความคืบหน้า</a></li>
+                <li role="none"><a href="/data" role="menuitem">จัดการข้อมูล</a></li>
+                <li role="none"><button onClick={handleLogout} role="menuitem">ออกจากระบบ</button></li>
+              </ul>
             </div>
-            <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-base-content">
-              <li><a href="/profile">โปรไฟล์</a></li>
-              <li><button onClick={handleLogout}>ออกจากระบบ</button></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+        </nav>
+      </header>
 
-      <div className="container mx-auto p-4 max-w-6xl">
+      <main className="container mx-auto p-4 max-w-6xl" role="main">
         {/* Calorie Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" aria-label="สรุปแคลอรี่วันนี้">
           <div className="card bg-success text-success-content">
             <div className="card-body">
               <h2 className="card-title text-sm">เป้าหมายแคลอรี่</h2>
@@ -146,7 +155,7 @@ export default function Dashboard() {
         </div>
 
         {/* Progress Bar */}
-        <div className="card bg-base-200 mb-6">
+        <section className="card bg-base-200 mb-6" aria-label="ความคืบหน้าวันนี้">
           <div className="card-body">
             <h2 className="card-title">ความคืบหน้าวันนี้</h2>
             <div className="w-full">
@@ -164,30 +173,53 @@ export default function Dashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div className="card bg-base-200">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" aria-label="การดำเนินการด่วน">
+          <div className="card bg-base-200 hover:bg-base-300 transition-colors focus-within:ring-2 focus-within:ring-primary">
             <div className="card-body">
               <h2 className="card-title">เพิ่มอาหาร</h2>
               <p className="text-sm opacity-75">บันทึกอาหารที่รับประทานวันนี้</p>
               <div className="card-actions justify-end">
-                <button className="btn btn-primary" onClick={() => router.push('/food-log')}>เพิ่มอาหาร</button>
+                <button className="btn btn-primary" onClick={() => router.push('/food-log')} aria-label="ไปยังหน้าเพิ่มอาหาร">เพิ่มอาหาร</button>
               </div>
             </div>
           </div>
 
-          <div className="card bg-base-200">
+          <div className="card bg-base-200 hover:bg-base-300 transition-colors focus-within:ring-2 focus-within:ring-primary">
             <div className="card-body">
               <h2 className="card-title">เพิ่มการออกกำลังกาย</h2>
               <p className="text-sm opacity-75">บันทึกกิจกรรมการออกกำลังกาย</p>
               <div className="card-actions justify-end">
-                <button className="btn btn-secondary" onClick={() => router.push('/exercise-log')}>เพิ่มออกกำลังกาย</button>
+                <button className="btn btn-secondary" onClick={() => router.push('/exercise-log')} aria-label="ไปยังหน้าเพิ่มการออกกำลังกาย">เพิ่มออกกำลังกาย</button>
               </div>
             </div>
           </div>
-        </div>
+
+          <div className="card bg-base-200 hover:bg-base-300 transition-colors focus-within:ring-2 focus-within:ring-primary">
+            <div className="card-body">
+              <h2 className="card-title">ติดตามความคืบหน้า</h2>
+              <p className="text-sm opacity-75">ดูสถิติและแนวโน้มสุขภาพ</p>
+              <div className="card-actions justify-end">
+                <button className="btn btn-accent" onClick={() => router.push('/progress')} aria-label="ไปยังหน้าติดตามความคืบหน้า">ดูความคืบหน้า</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="card bg-base-200 hover:bg-base-300 transition-colors focus-within:ring-2 focus-within:ring-primary">
+            <div className="card-body">
+              <h2 className="card-title">จัดการข้อมูล</h2>
+              <p className="text-sm opacity-75">ส่งออกและสำรองข้อมูล</p>
+              <div className="card-actions justify-end">
+                <button className="btn btn-info" onClick={() => router.push('/data')} aria-label="ไปยังหน้าจัดการข้อมูล">
+                  <Database className="w-4 h-4" aria-hidden="true" />
+                  จัดการข้อมูล
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Today's Logs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6" aria-label="บันทึกวันนี้">
           {/* Food Logs */}
           <div className="card bg-base-200">
             <div className="card-body">
@@ -236,7 +268,7 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
