@@ -27,7 +27,9 @@ async function main() {
       protein: 18.0,
       fat: 20.0,
       category: 'อาหารจานหลัก',
-      imageUrl: '/images/foods/khao-pad-goong.jpg'
+      imageUrl: '/images/foods/khao-pad-goong.jpg',
+      description: 'ข้าวผัดกับกุ้งสดและผักรวม',
+      tags: 'ข้าวผัด,กุ้ง,อาหารทะเล,ผัก'
     },
     {
       name: 'ผัดไทยกุ้ง',
@@ -38,7 +40,9 @@ async function main() {
       protein: 20.0,
       fat: 18.0,
       category: 'อาหารจานหลัก',
-      imageUrl: '/images/foods/pad-thai-goong.jpg'
+      imageUrl: '/images/foods/pad-thai-goong.jpg',
+      description: 'เส้นผัดไทยกับกุ้งและถั่วงอก',
+      tags: 'ผัดไทย,กุ้ง,เส้น,ถั่วงอก,มะขาม'
     },
     {
       name: 'ส้มตำไทย',
@@ -49,7 +53,9 @@ async function main() {
       protein: 3.0,
       fat: 2.0,
       category: 'อาหารจานหลัก',
-      imageUrl: '/images/foods/som-tam-thai.jpg'
+      imageUrl: '/images/foods/som-tam-thai.jpg',
+      description: 'ส้มตำมะละกอรสเปรี้ยวหวานเผ็ด',
+      tags: 'ส้มตำ,มะละกอ,เปรี้ยว,เผ็ด,หวาน'
     },
     {
       name: 'แกงเขียวหวานไก่',
@@ -185,7 +191,9 @@ async function main() {
       protein: 6.0,
       fat: 8.0,
       category: 'ของหวาน',
-      imageUrl: '/images/foods/mango-sticky-rice.jpg'
+      imageUrl: '/images/foods/mango-sticky-rice.jpg',
+      description: 'ข้าวเหนียวหวานเสิร์ฟพร้อมมะม่วงสุกและกะทิ',
+      tags: 'ข้าวเหนียว,มะม่วง,กะทิ,ของหวานไทย'
     },
     {
       name: 'ทับทิมกรอบ',
@@ -196,7 +204,9 @@ async function main() {
       protein: 2.0,
       fat: 1.0,
       category: 'ของหวาน',
-      imageUrl: '/images/foods/tub-tim-grob.jpg'
+      imageUrl: '/images/foods/tub-tim-grob.jpg',
+      description: 'เกล็ดมันสำปะหลังสีแดงในน้ำแข็งใสกะทิ',
+      tags: 'มันสำปะหลัง,กะทิ,น้ำแข็งใส,ของหวานไทย'
     },
     {
       name: 'โรตีกล้วย',
@@ -205,9 +215,37 @@ async function main() {
       calories: 280,
       carbs: 45.0,
       protein: 6.0,
-      fat: 8.0,
+      fat: 9.0,
       category: 'ของหวาน',
-      imageUrl: '/images/foods/roti-banana.jpg'
+      imageUrl: '/images/foods/roti-banana.jpg',
+      description: 'แป้งโรตีห่อกล้วยทอดกรอบ',
+      tags: 'โรตี,กล้วย,ทอด,ของหวาน'
+    },
+    {
+      name: 'ขนมครก',
+      servingUnit: 'ชิ้น',
+      servingSize: 3,
+      calories: 120,
+      carbs: 25.0,
+      protein: 2.0,
+      fat: 2.0,
+      category: 'ของหวาน',
+      imageUrl: '/images/foods/khanom-krok.jpg',
+      description: 'ขนมไทยทำจากแป้งข้าวเจ้าและกะทิ',
+      tags: 'ขนมไทย,แป้งข้าวเจ้า,กะทิ,ขนมครก'
+    },
+    {
+      name: 'ทองยิบ',
+      servingUnit: 'ชิ้น',
+      servingSize: 5,
+      calories: 150,
+      carbs: 30.0,
+      protein: 3.0,
+      fat: 3.0,
+      category: 'ของหวาน',
+      imageUrl: '/images/foods/thong-yip.jpg',
+      description: 'ขนมไทยทำจากไข่แดงและน้ำตาล',
+      tags: 'ขนมไทย,ไข่แดง,น้ำตาล,ทองยิบ'
     },
 
     // เครื่องดื่ม
@@ -242,15 +280,155 @@ async function main() {
       protein: 1.0,
       fat: 0.5,
       category: 'เครื่องดื่ม',
-      imageUrl: '/images/foods/coconut-water.jpg'
+      imageUrl: '/images/foods/coconut-water.jpg',
+      description: 'น้ำมะพร้าวสดจากลูกมะพร้าวอ่อน',
+      tags: 'มะพร้าว,เครื่องดื่มธรรมชาติ,อิเล็กโทรไลต์'
+    },
+    {
+      name: 'น้ำส้มคั้นสด',
+      servingUnit: 'แก้ว',
+      servingSize: 1,
+      calories: 110,
+      carbs: 26.0,
+      protein: 2.0,
+      fat: 0.5,
+      category: 'เครื่องดื่ม',
+      imageUrl: '/images/foods/orange-juice.jpg',
+      description: 'น้ำส้มคั้นสดไม่ใส่น้ำตาล',
+      tags: 'ส้ม,วิตามินซี,น้ำผลไม้'
+    },
+    {
+      name: 'น้ำมะนาวโซดา',
+      servingUnit: 'แก้ว',
+      servingSize: 1,
+      calories: 80,
+      carbs: 20.0,
+      protein: 0.0,
+      fat: 0.0,
+      category: 'เครื่องดื่ม',
+      imageUrl: '/images/foods/lime-soda.jpg',
+      description: 'น้ำมะนาวผสมโซดาและน้ำตาล',
+      tags: 'มะนาว,โซดา,เครื่องดื่มสดชื่น'
+    },
+
+    // อาหารจานหลักเพิ่มเติม
+    {
+      name: 'ข้าวผัดปู',
+      servingUnit: 'จาน',
+      servingSize: 1,
+      calories: 420,
+      carbs: 55.0,
+      protein: 18.0,
+      fat: 15.0,
+      category: 'อาหารจานหลัก',
+      imageUrl: '/images/foods/crab-fried-rice.jpg',
+      description: 'ข้าวผัดกับเนื้อปูและไข่',
+      tags: 'ข้าวผัด,ปู,ไข่,อาหารทะเล'
+    },
+    {
+      name: 'ผัดซีอิ๊วหมู',
+      servingUnit: 'จาน',
+      servingSize: 1,
+      calories: 380,
+      carbs: 45.0,
+      protein: 20.0,
+      fat: 14.0,
+      category: 'อาหารจานหลัก',
+      imageUrl: '/images/foods/pad-see-ew-pork.jpg',
+      description: 'เส้นใหญ่ผัดซีอิ๊วดำกับหมูและคะน้า',
+      tags: 'เส้นใหญ่,ซีอิ๊วดำ,หมู,คะน้า'
+    },
+    {
+      name: 'ผัดกะเพราไก่',
+      servingUnit: 'จาน',
+      servingSize: 1,
+      calories: 350,
+      carbs: 25.0,
+      protein: 25.0,
+      fat: 18.0,
+      category: 'อาหารจานหลัก',
+      imageUrl: '/images/foods/pad-krapow-gai.jpg',
+      description: 'ไก่สับผัดกะเพราเสิร์ฟกับข้าวและไข่ดาว',
+      tags: 'กะเพรา,ไก่,ไข่ดาว,ข้าว,เผ็ด'
+    },
+    {
+      name: 'แกงเขียวหวานไก่',
+      servingUnit: 'ชาม',
+      servingSize: 1,
+      calories: 280,
+      carbs: 12.0,
+      protein: 22.0,
+      fat: 16.0,
+      category: 'อาหารจานหลัก',
+      imageUrl: '/images/foods/green-curry-chicken.jpg',
+      description: 'แกงเขียวหวานไก่กับมะเขือเปราะและใบโหระพา',
+      tags: 'แกงเขียวหวาน,ไก่,มะเขือเปราะ,โหระพา,กะทิ'
+    },
+    {
+      name: 'ต้มยำกุ้งน้ำใส',
+      servingUnit: 'ชาม',
+      servingSize: 1,
+      calories: 150,
+      carbs: 8.0,
+      protein: 15.0,
+      fat: 6.0,
+      category: 'อาหารจานหลัก',
+      imageUrl: '/images/foods/tom-yum-goong.jpg',
+      description: 'ต้มยำกุ้งรสเปรี้ยวเผ็ดน้ำใส',
+      tags: 'ต้มยำ,กุ้ง,เปรี้ยว,เผ็ด,น้ำใส'
+    },
+
+    // ขนม
+    {
+      name: 'ขนมปังปิ้งเนยน้ำตาล',
+      servingUnit: 'แผ่น',
+      servingSize: 2,
+      calories: 220,
+      carbs: 35.0,
+      protein: 6.0,
+      fat: 7.0,
+      category: 'ขนม',
+      imageUrl: '/images/foods/toast-butter-sugar.jpg',
+      description: 'ขนมปังปิ้งทาเนยและน้ำตาล',
+      tags: 'ขนมปัง,เนย,น้ำตาล,ของหวาน'
+    },
+    {
+      name: 'ข้าวเกรียบปากหม้อ',
+      servingUnit: 'ชิ้น',
+      servingSize: 5,
+      calories: 180,
+      carbs: 35.0,
+      protein: 3.0,
+      fat: 3.0,
+      category: 'ขนม',
+      imageUrl: '/images/foods/rice-crackers.jpg',
+      description: 'ข้าวเกรียบกรอบรสหวานเล็กน้อย',
+      tags: 'ข้าวเกรียบ,กรอบ,ขนมไทย'
+    },
+    {
+      name: 'ทองม้วน',
+      servingUnit: 'ชิ้น',
+      servingSize: 3,
+      calories: 160,
+      carbs: 32.0,
+      protein: 2.0,
+      fat: 3.0,
+      category: 'ขนม',
+      imageUrl: '/images/foods/thong-muan.jpg',
+      description: 'ขนมไทยแป้งบางม้วนเป็นแท่ง',
+      tags: 'ขนมไทย,แป้ง,ทองม้วน,กรอบ'
     }
   ];
 
   console.log('🍽️ Seeding foods...');
   for (const food of foods) {
-    await prisma.food.create({ data: food });
+    await prisma.food.upsert({
+      where: { name: food.name },
+      update: food,
+      create: food
+    });
   }
-  console.log(`✅ Created ${foods.length} food items`);
+  console.log(`✅ Upserted ${foods.length} food items`);
 
   // Seed Exercises
   const exercises = [

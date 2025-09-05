@@ -1,0 +1,18 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="72" height="72" rx="9" fill="#3b82f6"/>
+  <g transform="translate(18, 18)">
+    <!-- Health/Heart Icon -->
+    <path d="M18 31.5C18 31.5 9 22.5 9 13.5C9 9 12.6 4.5 18 4.5C23.4 4.5 27 9 27 13.5C27 22.5 18 31.5 18 31.5Z" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 4.5C23.4 4.5 27 9 27 13.5C27 22.5 18 31.5 18 31.5" fill="#e0f2fe" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Plus sign for health -->
+    <rect x="16.5" y="10.5" width="3" height="9" rx="1" fill="#3b82f6"/>
+    <rect x="13.5" y="13.5" width="9" height="3" rx="1" fill="#3b82f6"/>
+    
+    <!-- Thai text styling elements -->
+    <circle cx="7.5" cy="7.5" r="1.5" fill="#fbbf24"/>
+    <circle cx="28.5" cy="7.5" r="1.5" fill="#fbbf24"/>
+    <circle cx="7.5" cy="28.5" r="1.5" fill="#fbbf24"/>
+    <circle cx="28.5" cy="28.5" r="1.5" fill="#fbbf24"/>
+  </g>
+</svg>
