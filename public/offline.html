@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthYou - ออฟไลน์</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+      max-width: 500px;
+    }
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .retry-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .retry-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    .features {
+      margin-top: 3rem;
+      text-align: left;
+    }
+    .feature {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .feature::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">
+      📱
+    </div>
+    <h1>คุณอยู่ในโหมดออฟไลน์</h1>
+    <p>ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ในขณะนี้ แต่คุณยังสามารถใช้งานฟีเจอร์บางอย่างของ HealthYou ได้</p>
+    
+    <div class="features">
+      <div class="feature">ดูข้อมูลที่เคยบันทึกไว้</div>
+      <div class="feature">คำนวณ TDEE และแคลอรี่</div>
+      <div class="feature">ดูฐานข้อมูลอาหารไทย</div>
+      <div class="feature">ใช้เครื่องมือคำนวณต่างๆ</div>
+    </div>
+    
+    <button class="retry-btn" onclick="window.location.reload()">
+      ลองเชื่อมต่อใหม่
+    </button>
+  </div>
+
+  <script>
+    // Check for network connectivity
+    function checkConnection() {
+      if (navigator.onLine) {
+        window.location.href = '/';
+      }
+    }
+    
+    // Listen for online event
+    window.addEventListener('online', checkConnection);
+    
+    // Check connection every 30 seconds
+    setInterval(checkConnection, 30000);
+  </script>
+</body>
+</html>
